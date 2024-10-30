@@ -1,0 +1,14 @@
+{
+	"commentStamp" : "smalltalkCI 10/30/2024 16:08",
+	"super" : "RBProgramNodeVisitor",
+	"category" : "Pharo-AST-Refactoring",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
+	"instvars" : [
+		"changed",
+		"changeName"
+	],
+	"name" : "ASTMod",
+	"type" : "normal"
+}
