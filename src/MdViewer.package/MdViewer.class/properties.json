@@ -1,0 +1,14 @@
+{
+	"commentStamp" : "<historical>",
+	"super" : "SpPresenter",
+	"category" : "MdViewer",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
+	"instvars" : [
+		"markdownPresenter",
+		"title"
+	],
+	"name" : "MdViewer",
+	"type" : "normal"
+}
