@@ -1,0 +1,5 @@
+Purpose: checks that MdBlRenderer renders the less common inline nodes inside the paragraph label instead of failing: anchor reference, inline math, annotations, raw text, and a figure nested in a style.
+Collaborators: MdBlRenderer; Microdown (inline nodes parsed from strings); BlText attributes; Form and PNGReadWriter to write a temporary PNG file.
+Decisions checked here, matching the Morphic MicRichTextComposer where it renders something: anchor reference shows its anchor name (Morphic shows nothing); inline math shows its LaTeX source in the code font (Morphic draws LaTeX); a footnote shows the marker «note»; an unknown annotation shows the same warning text as Morphic; a note or a citation shows nothing (as in Morphic); raw text shows its body; a figure nested in bold, italic, strike or link is lifted out of the paragraph like a top-level figure, after the paragraph's text.
+Invariants: temporary files created by a test are deleted in #tearDown.
+Main API: SUnit test methods, one behaviour each; helpers #labelOf:, #newPngFileOfExtent:.

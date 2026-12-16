@@ -1,18 +1,18 @@
 visiting
 visitParagraph: aParagraphBlock
-	"One label whose link runs react to a click. A paragraph with figures is a vertical element: the label of its text without the figures (omitted when empty), then one image per figure, in order."
+	"One label whose link runs react to a click. A paragraph with figures, nested ones included, is a vertical element: the label of its text without the figures (omitted when empty), then one image per figure, in order."
 
-	| figures texts parts |
-	figures := aParagraphBlock children select: [ :each | each class = MicFigureBlock ].
-	texts := aParagraphBlock children reject: [ :each | each class = MicFigureBlock ].
-	figures ifEmpty: [ ^ self linkLabelFor: texts ].
+	| figures text parts |
+	figures := self figuresIn: aParagraphBlock children.
+	text := self inlineTextOf: aParagraphBlock.
+	figures ifEmpty: [ ^ self labelWithText: text ].
 	parts := OrderedCollection new.
-	texts ifNotEmpty: [ parts add: (self linkLabelFor: texts) ].
+	text isEmpty ifFalse: [ parts add: (self labelWithText: text) ].
 	parts addAll: (figures collect: [ :each | self visit: each ]).
 	^ BlElement new
 		  layout: BlLinearLayout vertical;
 		  constraintsDo: [ :c |
-			  c horizontal matchParent.
-			  c vertical fitContent ];
+				  c horizontal matchParent.
+				  c vertical fitContent ];
 		  addChildren: parts;
 		  yourself
