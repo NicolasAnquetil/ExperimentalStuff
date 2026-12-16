@@ -5,6 +5,6 @@ cellLabelFor: inlineElements bold: aBoolean
 	| text |
 	text := self inlineTextOfAll: inlineElements.
 	aBoolean ifTrue: [ text bold ].
-	^ (ToLabel text: text)
+	^ (self labelWithText: text)
 		  constraintsDo: [ :c | c grid horizontal specAlignment: BlGridAlignment fill ];
 		  yourself

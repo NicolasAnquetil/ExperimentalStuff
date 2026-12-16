@@ -6,22 +6,25 @@ itemElementFor: aListItemBlock marker: aString
 	text := '' asRopedText.
 	nestedLists := OrderedCollection new.
 	aListItemBlock children do: [ :each |
-		(each class inheritsFrom: MicListBlock)
-			ifTrue: [ nestedLists add: ((self visit: each) padding: (BlInsets left: self listIndentation); yourself) ]
-			ifFalse: [ text append: (self visit: each) ] ].
+			(each class inheritsFrom: MicListBlock)
+				ifTrue: [
+						nestedLists add: ((self visit: each)
+								 padding: (BlInsets left: self listIndentation);
+								 yourself) ]
+				ifFalse: [ text append: (self visit: each) ] ].
 	row := BlElement new
 		       layout: BlLinearLayout horizontal;
 		       constraintsDo: [ :c |
-			       c horizontal matchParent.
-			       c vertical fitContent ];
+				       c horizontal matchParent.
+				       c vertical fitContent ];
 		       addChild: (ToLabel text: aString asRopedText);
-		       addChild: (ToLabel text: text);
+		       addChild: (self labelWithText: text);
 		       yourself.
 	^ BlElement new
 		  layout: BlLinearLayout vertical;
 		  constraintsDo: [ :c |
-			  c horizontal matchParent.
-			  c vertical fitContent ];
+				  c horizontal matchParent.
+				  c vertical fitContent ];
 		  addChild: row;
 		  addChildren: nestedLists;
 		  yourself
