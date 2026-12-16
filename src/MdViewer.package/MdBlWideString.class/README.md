@@ -1,0 +1,5 @@
+Purpose: the string every text of MdBlRenderer is built from. A WideString whose #copyFrom:to: stays an MdBlWideString, instead of narrowing to a ByteString when all characters are below 256 (as WideString does).
+Why: BlCollectionRope class>>from:and: merges two short leaf ropes into an Array when their collections' species differ (ByteString vs WideString); Cairo's measurement (BlText>>utf8Encoded, ZnUTF8Encoder) then fails with 'Array >> #isByteString'. Bloc splits ropes with #copyFrom:to:, so plain WideStrings turn into ByteStrings in the pieces. With one species for every leaf the merge yields an MdBlWideString again. Workaround kept on the renderer side; Bloc is not patched.
+Collaborators: MdBlRenderer>>#textFor: (the only creator); BlCollectionRope.
+Invariants: #species is MdBlWideString, so copies, concatenations and rope merges keep it.
+API: MdBlWideString from: aString -> an MdBlWideString with the same characters.

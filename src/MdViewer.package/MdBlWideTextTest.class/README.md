@@ -1,0 +1,4 @@
+Purpose: checks that the texts MdBlRenderer builds never contain a BlCollectionRope leaf backed by an Array, which crashes Cairo's measurement (Array >> #isByteString in ZnUTF8Encoder). Cause: BlCollectionRope class>>from:and: merges two short leaves of different species (ByteString and WideString) into an Array; the renderer avoids it by building every text from WideStrings.
+Collaborators: MdBlViewer (its unshown space is inspected, then shown and drawn on the headless host); MdBlRenderer; BlSpaceTestCase supplies the host and closes the spaces left open.
+Invariants: the rope check comes before the space is shown, because a measurement crash opens a debugger on the host's pulse process and blocks every later #settle.
+Main API: SUnit test methods; helpers #arrayLeavesInTextsOf:, #viewerOn:.

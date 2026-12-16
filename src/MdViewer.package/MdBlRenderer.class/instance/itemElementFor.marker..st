@@ -3,7 +3,7 @@ itemElementFor: aListItemBlock marker: aString
 	"A vertical element: the row (marker label, content label) then the nested lists, indented."
 
 	| row text nestedLists |
-	text := '' asRopedText.
+	text := self textFor: ''.
 	nestedLists := OrderedCollection new.
 	aListItemBlock children do: [ :each |
 			(each class inheritsFrom: MicListBlock)
@@ -17,7 +17,7 @@ itemElementFor: aListItemBlock marker: aString
 		       constraintsDo: [ :c |
 				       c horizontal matchParent.
 				       c vertical fitContent ];
-		       addChild: (ToLabel text: aString asRopedText);
+		       addChild: (ToLabel text: (self textFor: aString));
 		       addChild: (self wrappingLabelWithText: text);
 		       yourself.
 	^ BlElement new
