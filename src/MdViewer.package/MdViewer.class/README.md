@@ -5,5 +5,6 @@ Collaborators: Microdown parses the text; a MicrodownPresenter renders it.
 Invariants: title is the window title, the file's basename when opened on a file, 'Markdown' otherwise.
 
 Main API (class side):
-	MdViewer openOnFile: '/path/to/doc.md'.	"a path string or a FileReference"
-	MdViewer openOnString: '# Hello'.
+	MdViewer onFile: '/path/to/doc.md'.	"a path string or a FileReference"
+	MdViewer onString: '# Hello'.
+	MdViewer onString: '# Hello' withTitle: 'Greeting'.
