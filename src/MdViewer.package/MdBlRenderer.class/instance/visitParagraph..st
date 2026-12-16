@@ -1,4 +1,4 @@
 visiting
 visitParagraph: aParagraphBlock
 
-	^ ToLabel text: aParagraphBlock text
+	^ ToLabel text: (self inlineTextOf: aParagraphBlock)

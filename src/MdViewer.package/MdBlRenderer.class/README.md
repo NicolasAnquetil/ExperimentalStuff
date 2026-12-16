@@ -1,4 +1,4 @@
-Purpose: turns a parsed Microdown document into one vertical Bloc element, block by block.
-Collaborators: Microdown (MicRootBlock and its blocks, visited through MicrodownVisitor); Bloc (BlElement, BlLinearLayout) and Toplo (ToLabel) for the result; MdBlViewer (to come) displays it.
-Invariants: the result of #render: is a BlElement with a vertical layout whose children are the document's blocks, in document order; the renderer builds elements only, it opens no window.
+Purpose: turns a parsed Microdown document into one vertical Bloc element, block by block; inline styles (bold, italic, monospace, strike, nested) become Bloc text attributes on the label's BlText.
+Collaborators: Microdown (MicRootBlock and its blocks, visited through MicrodownVisitor); Bloc (BlElement, BlLinearLayout, BlText) and Toplo (ToLabel) for the result; MdBlViewer (to come) displays it.
+Invariants: the result of #render: is a BlElement with a vertical layout whose children are the document's blocks, in document order; a paragraph or heading is exactly one ToLabel; inline visits (#visitText:, #visitBold:...) answer a BlText, never an element; the renderer builds elements only, it opens no window.
 Main API: MdBlRenderer new renderString: aMicrodownString -> BlElement; MdBlRenderer new render: aMicRootBlock.
