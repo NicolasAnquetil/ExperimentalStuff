@@ -1,4 +1,4 @@
-Purpose: checks that the mouse wheel scrolls an MdBlViewer window wherever the pointer is (paragraph, table cell, code block).
-Collaborators: MdBlViewer (space built unopened, shown on the headless test host); BlMouseWheelEvent enqueued in the space like the OS host does; ToScrollableElement.
+Purpose: checks that the mouse wheel scrolls an MdBlViewer window wherever the pointer is (paragraph, table cell, code block), and that the vertical scroll bar is shown for a long document, hidden for a short one, and scrolls the document when its thumb is pulled.
+Collaborators: MdBlViewer (space built unopened, shown on the headless test host); BlMouseWheelEvent enqueued in the space like the OS host does; BlPullStartEvent/BlPullEvent sent to the thumb of the BlVerticalScrollbarElement; ToScrollableElement.
 Invariants: no real window is opened; the space is closed after each test.
-Main API: SUnit test methods, one pointer location each.
+Main API: SUnit test methods, one scenario each.
