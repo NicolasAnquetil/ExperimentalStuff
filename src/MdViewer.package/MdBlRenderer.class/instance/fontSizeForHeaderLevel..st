@@ -1,5 +1,5 @@
 private
 fontSizeForHeaderLevel: aLevel
-	"Level 1 is the largest; sizes decrease by 4 per level and stop at 12."
+	"Level 1 is the largest (64, twice the former 32); sizes decrease by 8 per level and stop at 24."
 
-	^ 32 - ((aLevel - 1) * 4) max: 12
+	^ (64 - ((aLevel - 1) * 8)) max: 24
