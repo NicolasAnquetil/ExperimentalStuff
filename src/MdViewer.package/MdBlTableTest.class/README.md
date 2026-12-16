@@ -1,0 +1,4 @@
+Purpose: checks that MdBlRenderer turns a Microdown table into a plain Bloc grid of labels (never ToTableElement): cell order, inline styles, header styling, column widths, and the regression that a click in a cell does not scroll the viewer.
+Collaborators: MdBlRenderer; BlGridLayout, ToLabel, BlSpace and BlElement>>eventSimulator; ToScrollableElement (the scroller the future MdBlViewer uses) for the regression. Inherits from BlSpaceTestCase the space shown on the headless host (no real window) and its cleanup.
+Invariants: the table is the first child of the rendered document; cells are the grid's children in row-major order; elements are laid out through #layOut: (the space is settled before any geometry is read).
+Main API: SUnit test methods, one behaviour each; helper #layOut:.

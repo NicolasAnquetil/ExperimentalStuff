@@ -4,3 +4,5 @@ Invariants: the result of #render: is a BlElement with a vertical layout whose c
 Main API: MdBlRenderer new renderString: aMicrodownString -> BlElement; MdBlRenderer new render: aMicRootBlock.
 Lists: a list is a vertical BlElement of item elements; an item is a vertical BlElement whose first child is a horizontal row (marker ToLabel: a bullet or "n."; content ToLabel with the item's inline text) followed by the elements of its nested lists, each padded on the left by #listIndentation. Ordered markers count from the list's startIndex.
 Code and quotes: a code block is one ToLabel holding the block's lines unchanged, in the code font (#monospaced:, shared with inline monospace), on a #codeBackground with padding 8. A block quote is one ToLabel with the inline text of the quote and a left padding of #quoteIndentation.
+
+Tables: a table is a plain BlElement with a BlGridLayout (columnCount = width of the first row), never ToTableElement; its children are one ToLabel per cell in row-major order, each filling its grid column so a column is as wide as its widest cell. When the table has a header, the first row is bold.
