@@ -2,7 +2,7 @@ tests
 testCodeBlockUsesCodeFont
 
 	| label family |
-	label := self blockFor: '```
+	label := self codeLabelFor: '```
 a
 b
 ```'.

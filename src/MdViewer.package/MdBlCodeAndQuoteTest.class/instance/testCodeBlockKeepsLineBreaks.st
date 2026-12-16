@@ -2,7 +2,7 @@ tests
 testCodeBlockKeepsLineBreaks
 
 	| label |
-	label := self blockFor: '```
+	label := self codeLabelFor: '```
 a  b
   c
 ```'.

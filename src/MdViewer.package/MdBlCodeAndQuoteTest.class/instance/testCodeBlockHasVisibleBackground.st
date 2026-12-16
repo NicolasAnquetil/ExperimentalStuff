@@ -2,7 +2,7 @@ tests
 testCodeBlockHasVisibleBackground
 
 	| label paint |
-	label := self blockFor: '```
+	label := self codeLabelFor: '```
 a
 ```'.
 	paint := label background paint.
