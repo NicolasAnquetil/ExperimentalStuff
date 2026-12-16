@@ -16,7 +16,7 @@ testClickInACellDoesNotChangeTheScrollPosition
 	space settle.
 	before := scroller scrollPosition.
 	self assert: before y < 0.
-	cell := (document children at: 6) children at: 3.
+	cell := (self cellsOf: (document children at: 6)) at: 3.
 	self assert: (cell boundsInSpace intersects: scroller boundsInSpace).
 	clicks := 0.
 	cell addEventHandlerOn: BlClickEvent do: [ :event | clicks := clicks + 1 ].

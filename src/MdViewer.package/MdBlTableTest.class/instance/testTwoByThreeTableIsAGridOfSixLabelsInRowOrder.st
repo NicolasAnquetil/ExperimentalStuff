@@ -7,7 +7,7 @@ testTwoByThreeTableIsAGridOfSixLabelsInRowOrder
 | c | **d** |'.
 	grid := document children first.
 	self assert: grid layout class equals: BlGridLayout.
-	cells := grid children.
+	cells := self cellsOf: grid.
 	self assert: cells size equals: 6.
 	cells do: [ :each | self assert: each class equals: ToLabel ].
 	self assert: (cells collect: [ :each | each text asString ] as: Array) equals: #('h1' 'h2' 'a' 'b' 'c' 'd').

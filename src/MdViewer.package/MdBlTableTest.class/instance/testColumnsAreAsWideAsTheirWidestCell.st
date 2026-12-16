@@ -6,7 +6,7 @@ testColumnsAreAsWideAsTheirWidestCell
 |---|---|
 | a much longer cell | z |
 | mid | w |'.
-	cells := document children first children asArray.
+	cells := self cellsOf: document children first.
 	widest := ToLabel text: ('a much longer cell' asRopedText
 			           fontSize: 28;
 			           yourself).
