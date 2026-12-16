@@ -1,0 +1,4 @@
+Purpose: the Bloc/Toplo window on a Markdown (Microdown) document; the counterpart of the Morphic MdViewer.
+Collaborators: MdBlRenderer renders the document; ToScrollableElement scrolls it; BlSpace is the window.
+Invariants: title is the file's basename when opened on a file, 'Markdown' otherwise; #title: and #markdown: only store, in any order; #space is built lazily on first use (so set both before asking for it) and its root holds one matchParent ToScrollableElement whose only child is the rendered document; nothing is shown before #open.
+Main API (class side, open a window like MdViewer): onFile: (path string or FileReference), onString:, onString:withTitle:. Unopened viewers (for tests): newOnFile:, newOnString:, newOnString:withTitle:. Instance side: title:, markdown:, space, open.
