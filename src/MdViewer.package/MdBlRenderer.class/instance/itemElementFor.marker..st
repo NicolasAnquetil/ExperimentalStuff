@@ -18,7 +18,7 @@ itemElementFor: aListItemBlock marker: aString
 				       c horizontal matchParent.
 				       c vertical fitContent ];
 		       addChild: (ToLabel text: aString asRopedText);
-		       addChild: (self labelWithText: text);
+		       addChild: (self wrappingLabelWithText: text);
 		       yourself.
 	^ BlElement new
 		  layout: BlLinearLayout vertical;

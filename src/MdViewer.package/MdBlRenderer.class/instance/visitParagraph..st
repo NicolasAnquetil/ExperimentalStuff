@@ -5,9 +5,9 @@ visitParagraph: aParagraphBlock
 	| figures text parts |
 	figures := self figuresIn: aParagraphBlock children.
 	text := self inlineTextOf: aParagraphBlock.
-	figures ifEmpty: [ ^ self labelWithText: text ].
+	figures ifEmpty: [ ^ self wrappingLabelWithText: text ].
 	parts := OrderedCollection new.
-	text isEmpty ifFalse: [ parts add: (self labelWithText: text) ].
+	text isEmpty ifFalse: [ parts add: (self wrappingLabelWithText: text) ].
 	parts addAll: (figures collect: [ :each | self visit: each ]).
 	^ BlElement new
 		  layout: BlLinearLayout vertical;

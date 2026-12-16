@@ -1,6 +1,6 @@
 visiting
 visitHeader: aHeaderBlock
 
-	^ (self labelWithText: (self inlineTextOf: aHeaderBlock))
+	^ (self wrappingLabelWithText: (self inlineTextOf: aHeaderBlock))
 		  fontSize: (self fontSizeForHeaderLevel: aHeaderBlock level);
 		  yourself

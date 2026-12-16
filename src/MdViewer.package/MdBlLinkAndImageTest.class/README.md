@@ -1,4 +1,4 @@
 Purpose: checks that MdBlRenderer renders Microdown links as styled, clickable text inside the paragraph's label, and figures as image elements.
 Collaborators: MdBlRenderer (its #linkAction is replaced to record the URL); BlText attributes; BlSpace and BlElement>>eventSimulator for clicks; Form and PNGReadWriter to write a temporary PNG file. Inherits from BlSpaceTestCase the space shown on the headless host (no real window).
 Invariants: temporary files created by a test are deleted in #tearDown; elements are laid out through #layOut: before geometry or clicks are used.
-Main API: SUnit test methods, one behaviour each; helpers #layOut:, #labelOf:.
+Main API: SUnit test methods, one behaviour each; helpers #layOut:, #labelOf:, #wordsOf:, #urlsOpenedByClickingCharacter:of:in:, #urlsOpenedByClickingLabelWithText:in:, #urlsOpenedByClickingCenterOfLabelWithText:in:.

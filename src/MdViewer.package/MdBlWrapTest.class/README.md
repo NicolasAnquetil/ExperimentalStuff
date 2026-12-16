@@ -1,0 +1,4 @@
+Purpose: checks that MdBlRenderer's labels wrap long text to the width of the viewer instead of being clipped or ellipsised, and that links keep working in wrapped text.
+Collaborators: MdBlRenderer (its #linkAction is replaced to record URLs); ToScrollableElement in the test space, as MdBlViewer builds it; BlSpaceTestCase supplies the space on the headless host (no real window).
+Invariants: the space is 300 pixels wide (#viewerWidth); documents are laid out through #layOutInScroller: before geometry or clicks are used; no test leaves a window open.
+Main API: SUnit test methods, one behaviour each; helpers #layOutInScroller:, #wordsOf:, #urlsOpenedByClickingWord:in:.
