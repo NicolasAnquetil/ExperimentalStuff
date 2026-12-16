@@ -1,0 +1,13 @@
+{
+	"commentStamp" : "<historical>",
+	"super" : "BlTextLinkAttribute",
+	"category" : "MdViewer-Bloc",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
+	"instvars" : [
+		"url"
+	],
+	"name" : "MdBlLinkAttribute",
+	"type" : "normal"
+}

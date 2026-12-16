@@ -1,0 +1,13 @@
+{
+	"commentStamp" : "<historical>",
+	"super" : "BlSpaceTestCase",
+	"category" : "MdViewer-Tests",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
+	"instvars" : [
+		"temporaryFiles"
+	],
+	"name" : "MdBlLinkAndImageTest",
+	"type" : "normal"
+}
