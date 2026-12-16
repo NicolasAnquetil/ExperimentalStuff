@@ -1,0 +1,4 @@
+Purpose: checks that MdBlRenderer renders unordered and ordered lists (bullets, numbers from the list's start index, inline styles in items, indentation of nested lists).
+Collaborators: MdBlRenderer; Microdown lists; ToLabel and BlElement to inspect the tree.
+Invariants: no test opens a window. Element structure under test: a list is a vertical BlElement of item elements; an item is a vertical BlElement whose first child is a horizontal row (marker ToLabel, content ToLabel) followed by the elements of its nested lists; a nested list has a larger left padding than a top-level list.
+Main API: SUnit test methods, one behaviour each; helpers #listFor:, #rowOf:, #markerOf:, #contentOf:.
