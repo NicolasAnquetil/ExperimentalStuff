@@ -1,8 +1,8 @@
 helpers
 urlsOpenedByClickingCharacter: anIndex of: aLabelText in: aMicrodownString
-	"Render aMicrodownString, click the label whose text is aLabelText on its character number anIndex and answer the URLs the link action received."
+	"Render aMicrodownString, click the middle of the character number anIndex of the label whose text is aLabelText and answer the URLs the link action received."
 
-	| opened renderer document label word start position |
+	| opened renderer document label word start before after position |
 	opened := OrderedCollection new.
 	renderer := MdBlRenderer new.
 	renderer linkAction: [ :url | opened add: url ].
@@ -14,7 +14,9 @@ urlsOpenedByClickingCharacter: anIndex of: aLabelText in: aMicrodownString
 	word := (self wordsOf: label) detect: [ :each |
 			        start := start + each text size.
 			        start >= anIndex ].
-	position := word localPointToGlobal: (word screenPositionAt: anIndex - (start - word text size)) + (2 @ 0).
+	before := word screenPositionAt: anIndex - 1 - (start - word text size).
+	after := word screenPositionAt: anIndex - (start - word text size).
+	position := word localPointToGlobal: before + after / 2.
 	label eventSimulator
 		mouseDownAt: position;
 		mouseUpAt: position.
